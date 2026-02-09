@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineScope | Movie Explorer</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQ9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <!-- HEADER / NAVBAR -->
+  <header class="header" id="header">
+    <div class="container header__container">
+      <a href="#home" class="logo">
+        <span class="logo__icon"><i class="fa-solid fa-clapperboard"></i></span>
+        <span class="logo__text">CineScope</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </button>
+        <ul class="nav__list" id="navList">
+          <li><a href="#home" class="nav__link nav__link--active">Home</a></li>
+          <li><a href="#discover" class="nav__link">Discover</a></li>
+          <li><a href="#categories" class="nav__link">Categories</a></li>
+          <li><a href="#movies" class="nav__link">Movies</a></li>
+          <li><a href="#tv" class="nav__link">TV Shows</a></li>
+          <li><a href="#top-rated" class="nav__link">Top Rated</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO / HOME -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__content reveal">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Stream the vibe</p>
+          <h1 id="hero-title" class="hero__title">
+            Explore the best <span>Movies</span> & <span>TV Shows</span>.
+          </h1>
+          <p class="hero__subtitle">
+            Browse top-rated titles, discover hidden gems, and curate your own watchlist.
+          </p>
+
+          <form class="hero__search" id="searchForm" aria-label="Search movies and TV shows">
+            <div class="hero__search-input-wrapper">
+              <i class="fa-solid fa-magnifying-glass hero__search-icon"></i>
+              <input
+                type="search"
+                name="query"
+                id="searchInput"
+                placeholder="Search for a movie, show, or genre..."
+                autocomplete="off"
+                aria-label="Search"
+              />
+            </div>
+            <button type="submit" class="btn btn--primary">
+              Search
+            </button>
+          </form>
+
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <span class="hero__stat-number">450+</span>
+              <span class="hero__stat-label">Movies</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">320+</span>
+              <span class="hero__stat-label">TV Shows</span>
+            </div>
+            <div class="hero__stat">
+              <span class="hero__stat-number">4.8</span>
+              <span class="hero__stat-label">Avg Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__poster hero__poster--main">
+            <div class="hero__poster-overlay">
+              <p class="hero__poster-tag">Trending Now</p>
+              <h2 class="hero__poster-title">Midnight City</h2>
+              <p class="hero__poster-meta">
+                <span><i class="fa-solid fa-star"></i> 4.7</span>
+                <span>•</span>
+                <span>Action • Sci-fi</span>
+              </p>
+              <button class="btn btn--ghost btn--small" data-open-detail="f1">
+                <i class="fa-solid fa-play"></i>
+                Watch Trailer
+              </button>
+            </div>
+          </div>
+          <div class="hero__mini-grid">
+            <button class="hero__mini-card" data-open-detail="f3">
+              <span class="hero__mini-chip">Top Rated</span>
+              <p class="hero__mini-title">Broken Skyline</p>
+              <p class="hero__mini-meta">Drama • 4.9</p>
+            </button>
+            <button class="hero__mini-card hero__mini-card--highlight" data-open-detail="f2">
+              <span class="hero__mini-chip hero__mini-chip--accent">New</span>
+              <p class="hero__mini-title">Neon Alley</p>
+              <p class="hero__mini-meta">Crime • 4.6</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVER / FEATURED SLIDER -->
+    <section class="section section--dark" id="discover" aria-labelledby="discover-title">
+      <div class="container section__header reveal">
+        <div>
+          <h2 class="section__title" id="discover-title">Discover Featured</h2>
+          <p class="section__subtitle">Handpicked highlights to start your next binge.</p>
+        </div>
+        <div class="section__controls">
+          <button class="slider-btn" id="featuredPrev" aria-label="Previous featured title">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="slider-btn" id="featuredNext" aria-label="Next featured title">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="container slider-wrapper reveal">
+        <div class="slider" id="featuredSlider" aria-live="polite">
+          <!-- Featured cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="container reveal">
+        <h2 class="section__title" id="categories-title">Browse by Category</h2>
+        <p class="section__subtitle">
+          Filter content by genre and mood to match your vibe.
+        </p>
+
+        <div class="category-filters" id="categoryFilters" aria-label="Filter by category">
+          <!-- Filter chips injected by JS -->
+        </div>
+
+        <div class="category-grid">
+          <article class="category-card" data-category-card="action" role="button" tabindex="0">
+            <div class="category-card__icon">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h3>Action & Adventure</h3>
+            <p>High-octane chases, wild stunts, and adrenaline-fueled storylines.</p>
+          </article>
+          <article class="category-card" data-category-card="crime" role="button" tabindex="0">
+            <div class="category-card__icon">
+              <i class="fa-solid fa-mask"></i>
+            </div>
+            <h3>Thriller & Crime</h3>
+            <p>Dark mysteries, sharp twists, and edge-of-your-seat tension.</p>
+          </article>
+          <article class="category-card" data-category-card="sci-fi" role="button" tabindex="0">
+            <div class="category-card__icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>Fantasy & Sci-fi</h3>
+            <p>Otherworldly adventures and mind-bending futuristic tales.</p>
+          </article>
+          <article class="category-card" data-category-card="romance" role="button" tabindex="0">
+            <div class="category-card__icon">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3>Romance & Drama</h3>
+            <p>Emotional journeys, complex relationships, and heartfelt stories.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIES -->
+    <section class="section section--dark" id="movies" aria-labelledby="movies-title">
+      <div class="container reveal">
+        <div class="section__header section__header--stack">
+          <div>
+            <h2 class="section__title" id="movies-title">Movies</h2>
+            <p class="section__subtitle">
+              Dive into blockbuster hits and indie gems.
+            </p>
+          </div>
+          <div class="chip-row">
+            <button class="chip chip--active" data-type-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button class="chip" data-type-filter="action">Action</button>
+            <button class="chip" data-type-filter="drama">Drama</button>
+            <button class="chip" data-type-filter="sci-fi">Sci-fi</button>
+            <button class="chip" data-type-filter="comedy">Comedy</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="moviesGrid" aria-label="Movies grid">
+          <!-- Movie cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TV SHOWS -->
+    <section class="section" id="tv" aria-labelledby="tv-title">
+      <div class="container reveal">
+        <div class="section__header section__header--stack">
+          <div>
+            <h2 class="section__title" id="tv-title">TV Shows</h2>
+            <p class="section__subtitle">
+              Bingeworthy series you won't want to pause.
+            </p>
+          </div>
+        </div>
+        <div class="card-grid card-grid--wide" id="tvGrid" aria-label="TV shows grid">
+          <!-- TV show cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP RATED / RATING FILTER -->
+    <section class="section section--dark" id="top-rated" aria-labelledby="top-rated-title">
+      <div class="container reveal">
+        <div class="section__header section__header--stack">
+          <div>
+            <h2 class="section__title" id="top-rated-title">Top Rated</h2>
+            <p class="section__subtitle">
+              Filter by rating and find only the very best.
+            </p>
+          </div>
+          <div class="rating-filter">
+            <label for="ratingRange">
+              Minimum Rating: <span id="ratingValue">4.0</span>
+            </label>
+            <input
+              type="range"
+              id="ratingRange"
+              min="0"
+              max="5"
+              step="0.1"
+              value="4"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              aria-valuenow="4"
+            />
+          </div>
+        </div>
+
+        <div class="card-grid" id="topRatedGrid" aria-label="Top rated grid">
+          <!-- Top rated cards injected by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL FOR DETAILS -->
+  <div class="modal" id="detailModal" aria-hidden="true" aria-labelledby="modalTitle" role="dialog">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__content" role="document">
+      <button class="modal__close" id="modalClose" aria-label="Close details">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal__layout">
+        <div class="modal__poster" id="modalPoster"></div>
+        <div class="modal__body">
+          <p class="modal__chip" id="modalType"></p>
+          <h2 class="modal__title" id="modalTitle"></h2>
+          <p class="modal__meta" id="modalMeta"></p>
+          <p class="modal__description" id="modalDescription"></p>
+          <div class="modal__tags" id="modalTags"></div>
+          <button class="btn btn--primary btn--full" id="modalWatchBtn">
+            <i class="fa-solid fa-play"></i>
+            Watch Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__brand">
+        <a href="#home" class="logo footer__logo">
+          <span class="logo__icon"><i class="fa-solid fa-clapperboard"></i></span>
+          <span class="logo__text">CineScope</span>
+        </a>
+        <p class="footer__text">
+          Discover, rate, and track the stories that move you. Built as a demo movie explorer UI.
+        </p>
+      </div>
+      <div class="footer__links">
+        <div class="footer__column">
+          <h3>Explore</h3>
+          <a href="#discover">Discover</a>
+          <a href="#movies">Movies</a>
+          <a href="#tv">TV Shows</a>
+          <a href="#top-rated">Top Rated</a>
+        </div>
+        <div class="footer__column">
+          <h3>Company</h3>
+          <a href="#home">About</a>
+          <a href="#home">Careers</a>
+          <a href="#home">Blog</a>
+        </div>
+        <div class="footer__column">
+          <h3>Connect</h3>
+          <div class="footer__social">
+            <a href="#home" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#home" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#home" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year"></span> CineScope. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
